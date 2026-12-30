@@ -1,0 +1,846 @@
+{
+  "race": {
+    "date": "2027-01-17",
+    "name": "HYROX Doubles",
+    "weights": "Assumed men's doubles weights: 6 kg wall ball, 20 kg sandbag, 2 x 24 kg farmer carry. Check your event page."
+  },
+  "rules": "Flexible weeks: today's session = first undone session in the week's order, except (1) if fewer Mon-Sat days remain than undone sessions, only the highest-priority sessions (lowest prio number) that fit are kept; (2) if a hard session was completed yesterday, prefer the first kept non-hard session. Sunday is rest. Pinned weeks: a session only on its date. Undone sessions do not carry into the next week.",
+  "paces": "P = 5 km pace in sec/km. easy P+75..P+105, tempo P+15..P+20, int P..P+5, race P+20..P+35",
+  "weeks": [
+    {
+      "id": "w0",
+      "label": "Week 0",
+      "theme": "Test week",
+      "start": "2026-12-16",
+      "end": "2026-12-19",
+      "sessions": [
+        {
+          "id": "w0-a",
+          "title": "5 km time trial",
+          "type": "hard",
+          "prio": 1,
+          "mins": 60,
+          "why": "Sets every training pace for the next four weeks. Enter your time in the tracker afterwards.",
+          "blocks": [
+            {
+              "name": "Warm-up (12 min)",
+              "items": [
+                "10 min easy jog on the treadmill at 1% incline",
+                "3 pickups of 20 s at about 5 km effort, 40 s easy jog between",
+                "2 min walk"
+              ]
+            },
+            {
+              "name": "5 km time trial",
+              "items": [
+                "Treadmill at 1% incline",
+                "Km 1 at a 7/10 effort, slightly slower than you think you can hold",
+                "Build through km 2 to 4, push hard over the last km",
+                "Note total time and each km split"
+              ]
+            },
+            {
+              "name": "Cool-down (8 min)",
+              "items": [
+                "5 min easy walk or jog",
+                "Stretch calves, quads and hip flexors"
+              ]
+            },
+            {
+              "name": "Optional light stations (15 min)",
+              "items": [
+                "Only if you feel fine after the test",
+                "Wall balls 3 x 15 (6 kg), 60 s rest. No wall ball: dumbbell thrusters 3 x 12",
+                "SkiErg 3 x 250 m steady, 60 s rest"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w0-b",
+          "title": "Strength + SkiErg and row",
+          "type": "moderate",
+          "prio": 3,
+          "mins": 70,
+          "why": "Keeps strength up and teaches the two machine stations your gym has.",
+          "blocks": [
+            {
+              "name": "Warm-up (6 min)",
+              "items": [
+                "4 min easy row",
+                "10 band pull-aparts, 10 scapular pull-ups, 5 inchworms"
+              ]
+            },
+            {
+              "name": "Strength (30 min)",
+              "items": [
+                "Trap-bar deadlift or Romanian deadlift: 4 x 6, 2 min rest, 2-3 reps in reserve",
+                "Pull-ups 4 x 6-8, superset with dumbbell push press 4 x 8, 90 s rest",
+                "Farmer carry 4 x 40 m with 2 x 24 kg, 60 s rest"
+              ]
+            },
+            {
+              "name": "Machine stations (20 min)",
+              "items": [
+                "SkiErg 4 x 250 m at race effort (7/10), 60 s rest. Long arms, hinge at the hips",
+                "Row 4 x 250 m at race effort, 60 s rest. Legs, then body, then arms",
+                "Sled pull substitute: hand-over-hand pull on a heavy cable rope, 3 x 30 s, 60 s rest"
+              ]
+            },
+            {
+              "name": "Core and cool-down (10 min)",
+              "items": [
+                "2 rounds 40 s on / 20 s off: hanging knee raise, plank, dead bug",
+                "Stretch lats, hips, calves"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w0-c",
+          "title": "Easy run + technique",
+          "type": "easy",
+          "prio": 4,
+          "mins": 60,
+          "why": "Aerobic base and calm practice on the two stations that worry you.",
+          "blocks": [
+            {
+              "name": "Easy run (35 min)",
+              "items": [
+                "35 min at {easy}",
+                "Breathing should let you talk in full sentences"
+              ]
+            },
+            {
+              "name": "Technique (12 min, relaxed)",
+              "items": [
+                "Burpee broad jumps 3 x 5, full rest. Step back, chest down, step up, jump",
+                "Walking lunges 3 x 10 m with 20 kg barbell or dumbbells, back knee touches the floor every step"
+              ]
+            },
+            {
+              "name": "Mobility (10 min)",
+              "items": [
+                "2 rounds: world's greatest stretch 5/side, 90/90 hip switches 10, couch stretch 45 s/side, calf stretch 30 s/side"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w0-d",
+          "title": "Doubles front-half simulation",
+          "type": "hard",
+          "prio": 2,
+          "mins": 70,
+          "why": "Your first taste of running between stations. Gives you a baseline time to beat in week 2.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "6 min easy jog, then leg swings, glute bridges, 2 x 15 s strides"
+              ]
+            },
+            {
+              "name": "Simulation (continuous, about 40 min)",
+              "items": [
+                "1 km run at {race}, then SkiErg 500 m (your half)",
+                "1 km run, then sled push substitute: treadmill belt off, hands on the handles, drive it with short powerful steps, 4 x 20 s, 10 s between",
+                "1 km run, then sled pull substitute: heavy cable rope hand-over-hand, 4 x 20 s, 10 s between",
+                "1 km run, then burpee broad jumps 40 m",
+                "After each station, rest roughly as long as you worked: that's your partner's turn on race day",
+                "Write your total time in the notes"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Easy walk, stretch hips and calves"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "label": "Week 1",
+      "theme": "Build",
+      "start": "2026-12-21",
+      "end": "2026-12-26",
+      "sessions": [
+        {
+          "id": "w1-r",
+          "title": "Re-entry: easy run + station primer",
+          "type": "moderate",
+          "prio": 0,
+          "mins": 65,
+          "why": "First session after about 10 days off. Wake everything up without digging a hole before the two build weeks that matter.",
+          "blocks": [
+            {
+              "name": "Easy run (25 min)",
+              "items": [
+                "25 min at {easy}, treadmill at 1%",
+                "Last 5 min: 4 x 30 s at {race}, 30 s easy between"
+              ]
+            },
+            {
+              "name": "Strength (15 min, light)",
+              "items": [
+                "Goblet squat 3 x 10, moderate",
+                "Pull-ups 3 x 6 + dumbbell push press 3 x 8"
+              ]
+            },
+            {
+              "name": "Station primer (15 min, 6/10 effort)",
+              "items": [
+                "SkiErg 2 x 250 m",
+                "Walking lunges 2 x 20 m with 20 kg",
+                "Burpee broad jumps 2 x 10 m",
+                "Wall balls 2 x 10 (or dumbbell thrusters)",
+                "Full rest between everything"
+              ]
+            },
+            {
+              "name": "Mobility (10 min)",
+              "items": [
+                "World's greatest stretch, 90/90 hip switches, couch stretch, calf stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-a",
+          "title": "Compromised running: leg stations",
+          "type": "hard",
+          "prio": 1,
+          "mins": 75,
+          "why": "The core HYROX skill: running at pace on legs that just did a station.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "5 min easy jog",
+                "Leg swings 10/side, glute bridges 10, walking lunges 5/side, 2 x 10 s strides"
+              ]
+            },
+            {
+              "name": "Strength (15 min)",
+              "items": [
+                "Back squat 4 x 5, 2 min rest, stop with 2 reps left"
+              ]
+            },
+            {
+              "name": "Compromised runs (35 min)",
+              "items": [
+                "4 rounds: run 800 m at {race}, then the station, then 60 s rest (your partner's turn)",
+                "Round 1: sled push substitute, treadmill belt off, 3 x 20 s, 10 s between",
+                "Round 2: walking lunges 50 m, 20 kg barbell on your back, knee touches every step",
+                "Round 3: burpee broad jumps 20 m at a rhythm you could hold for 3 minutes",
+                "Round 4: wall balls 2 x 20 (6 kg), 15 s between. No wall ball: dumbbell thrusters",
+                "Within 100 m of leaving each station, settle back to {race}. Don't sprint out"
+              ]
+            },
+            {
+              "name": "Core (8 min)",
+              "items": [
+                "2 rounds 40 s on / 20 s off: hanging knee raise, plank, Pallof press 20 s/side, farmer hold"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-d",
+          "title": "Easy run + upper body",
+          "type": "easy",
+          "prio": 5,
+          "mins": 75,
+          "why": "Aerobic volume plus the pulling and pushing strength the ski, row and wall balls need.",
+          "blocks": [
+            {
+              "name": "Easy run (40 min)",
+              "items": [
+                "40 min at {easy}"
+              ]
+            },
+            {
+              "name": "Upper body (22 min, 2-3 reps in reserve)",
+              "items": [
+                "Pull-ups 3 x 6-8, superset with dumbbell push press 3 x 8, 90 s rest",
+                "Chest-supported row 3 x 10, 60 s rest",
+                "Push-ups 2 x 15",
+                "Farmer carry 3 x 40 m with 2 x 24 kg"
+              ]
+            },
+            {
+              "name": "Mobility (10 min)",
+              "items": [
+                "World's greatest stretch, 90/90 hip switches, couch stretch, calf stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-b",
+          "title": "1 km intervals",
+          "type": "hard",
+          "prio": 3,
+          "mins": 60,
+          "why": "Raises the pace you can hold for 8 km. Running is where doubles races are won.",
+          "blocks": [
+            {
+              "name": "Warm-up (12 min)",
+              "items": [
+                "10 min easy jog, then 3 x 20 s strides"
+              ]
+            },
+            {
+              "name": "Main set (25 min)",
+              "items": [
+                "5 x 1 km at {int}, 90 s walk or jog between",
+                "Treadmill at 1%. All five reps should be the same pace"
+              ]
+            },
+            {
+              "name": "Cool-down + core (15 min)",
+              "items": [
+                "8 min easy jog",
+                "2 rounds: dead bug 40 s, side plank 20 s/side, hollow hold 30 s"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-c",
+          "title": "Strength + upper-body stations",
+          "type": "moderate",
+          "prio": 4,
+          "mins": 70,
+          "why": "Ski, row, wall balls and carries back to back, plus the strength that keeps them from falling apart.",
+          "blocks": [
+            {
+              "name": "Warm-up (6 min)",
+              "items": [
+                "4 min easy row, band pull-aparts, scapular pull-ups"
+              ]
+            },
+            {
+              "name": "Strength (22 min)",
+              "items": [
+                "Romanian deadlift 3 x 8, 90 s rest",
+                "Pull-ups 4 x 6-8, superset with dumbbell push press 3 x 8",
+                "Sled pull substitute: heavy cable rope hand-over-hand 3 x 30 s"
+              ]
+            },
+            {
+              "name": "Station circuit (30 min)",
+              "items": [
+                "3 rounds, 2 min rest between rounds:",
+                "SkiErg 500 m at race effort",
+                "Wall balls 15 (6 kg)",
+                "Row 500 m at race effort",
+                "Farmer carry 50 m with 2 x 24 kg"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Stretch lats, chest, hips"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-e",
+          "title": "Doubles front-half simulation",
+          "type": "hard",
+          "prio": 2,
+          "mins": 75,
+          "why": "Repeat of last week's simulation. Beat your time. Bring your partner if you can.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "6 min easy jog, drills, 2 x 15 s strides"
+              ]
+            },
+            {
+              "name": "Simulation (about 45 min)",
+              "items": [
+                "1 km at {race}, then SkiErg 500 m",
+                "1 km, then sled push substitute 4 x 20 s",
+                "1 km, then sled pull substitute 4 x 20 s",
+                "1 km, then burpee broad jumps 40 m",
+                "With your partner: swap every 250 m on the ski and every 10 m on burpees. Solo: rest as long as you worked",
+                "Write your total time in the notes and compare with week 0"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Easy walk and stretch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "Week 2",
+      "theme": "Peak volume",
+      "start": "2026-12-28",
+      "end": "2027-01-02",
+      "sessions": [
+        {
+          "id": "w2-a",
+          "title": "Compromised running: 5 rounds",
+          "type": "hard",
+          "prio": 1,
+          "mins": 80,
+          "why": "The biggest station-and-run session of the block. Coming back from a break: if your legs are heavy after round 3, stop at 4 rounds.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "5 min easy jog, leg swings, glute bridges, 2 x 10 s strides"
+              ]
+            },
+            {
+              "name": "Strength (12 min)",
+              "items": [
+                "Back squat 3 x 5, a little heavier than last week"
+              ]
+            },
+            {
+              "name": "Compromised runs (45 min)",
+              "items": [
+                "5 rounds: 1 km at {race}, station, 60 s rest",
+                "Round 1: walking lunges 50 m with 20 kg",
+                "Round 2: burpee broad jumps 25 m",
+                "Round 3: wall balls 2 x 15",
+                "Round 4: sled push substitute 4 x 20 s",
+                "Round 5: farmer carry 100 m with 2 x 24 kg"
+              ]
+            },
+            {
+              "name": "Core and cool-down (8 min)",
+              "items": [
+                "Plank 45 s, Pallof press 20 s/side, 2 rounds; stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2-d",
+          "title": "Easy run + upper body",
+          "type": "easy",
+          "prio": 5,
+          "mins": 75,
+          "why": "Aerobic volume, and keeping your pulling strength.",
+          "blocks": [
+            {
+              "name": "Easy run (45 min)",
+              "items": [
+                "45 min at {easy}"
+              ]
+            },
+            {
+              "name": "Upper body (20 min)",
+              "items": [
+                "Pull-ups 3 x 6-8 + dumbbell push press 3 x 8",
+                "Chest-supported row 3 x 10",
+                "Push-ups 2 x 15"
+              ]
+            },
+            {
+              "name": "Mobility (10 min)",
+              "items": [
+                "Same routine as last week"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2-b",
+          "title": "Tempo run: 3 x 2 km",
+          "type": "hard",
+          "prio": 3,
+          "mins": 60,
+          "why": "Builds the steady, slightly uncomfortable pace you will run in the race.",
+          "blocks": [
+            {
+              "name": "Warm-up (12 min)",
+              "items": [
+                "10 min easy, 3 x 20 s strides"
+              ]
+            },
+            {
+              "name": "Main set (30 min)",
+              "items": [
+                "3 x 2 km at {tempo}, 2 min easy jog between"
+              ]
+            },
+            {
+              "name": "Cool-down (10 min)",
+              "items": [
+                "Easy jog and stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2-c",
+          "title": "Strength + station circuit",
+          "type": "moderate",
+          "prio": 4,
+          "mins": 70,
+          "why": "Last proper strength session before the race. Heavy-ish, not to failure.",
+          "blocks": [
+            {
+              "name": "Warm-up (6 min)",
+              "items": [
+                "Easy row, band work"
+              ]
+            },
+            {
+              "name": "Strength (20 min)",
+              "items": [
+                "Trap-bar deadlift 3 x 5",
+                "Pull-ups 3 x 6-8 + push press 3 x 8",
+                "Sled pull substitute 3 x 30 s"
+              ]
+            },
+            {
+              "name": "Station circuit (30 min)",
+              "items": [
+                "4 rounds, 90 s rest between rounds:",
+                "SkiErg 500 m",
+                "Wall balls 20",
+                "Row 500 m",
+                "Walking lunges 25 m with 20 kg"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2-e",
+          "title": "Full doubles simulation",
+          "type": "hard",
+          "prio": 2,
+          "mins": 90,
+          "why": "Dress rehearsal: all 8 runs, your half of every station. Practise drinking and pacing.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "6 min easy jog, drills, strides"
+              ]
+            },
+            {
+              "name": "Simulation (70-80 min)",
+              "items": [
+                "8 x 1 km at {race}, each followed by your half of the station:",
+                "1. SkiErg 500 m",
+                "2. Sled push substitute 4 x 20 s",
+                "3. Sled pull substitute 4 x 20 s",
+                "4. Burpee broad jumps 40 m",
+                "5. Row 500 m",
+                "6. Farmer carry 100 m with 2 x 24 kg",
+                "7. Walking lunges 50 m with 20 kg",
+                "8. Wall balls 50",
+                "Rest roughly as long as you worked after each station (your partner's turn)",
+                "Write the total and your slowest km in the notes"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Walk, stretch, eat within the hour"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "label": "Week 3",
+      "theme": "Sharpen",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "sessions": [
+        {
+          "id": "w3-a",
+          "title": "Compromised running: 3 rounds",
+          "type": "hard",
+          "prio": 1,
+          "mins": 60,
+          "why": "Less volume, same intensity. You keep the sharpness and start to freshen up.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "Easy jog, drills, strides"
+              ]
+            },
+            {
+              "name": "Strength (10 min)",
+              "items": [
+                "Back squat 3 x 3 at a weight that feels easy"
+              ]
+            },
+            {
+              "name": "Compromised runs (30 min)",
+              "items": [
+                "3 rounds: 1 km at {race}, station, 60 s rest",
+                "Wall balls 2 x 15",
+                "Walking lunges 50 m with 20 kg",
+                "Burpee broad jumps 20 m"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3-d",
+          "title": "Easy run + light upper body",
+          "type": "easy",
+          "prio": 5,
+          "mins": 55,
+          "why": "Keep moving without adding fatigue.",
+          "blocks": [
+            {
+              "name": "Easy run (35 min)",
+              "items": [
+                "35 min at {easy}"
+              ]
+            },
+            {
+              "name": "Upper body (12 min)",
+              "items": [
+                "Pull-ups 2 x 6 + push press 2 x 8",
+                "Push-ups 1 x 15"
+              ]
+            },
+            {
+              "name": "Mobility (8 min)",
+              "items": [
+                "Hips, calves, thoracic spine"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3-b",
+          "title": "Last hard run: 6 x 800 m",
+          "type": "hard",
+          "prio": 2,
+          "mins": 55,
+          "why": "Your final hard session. Do it by Thursday 7 Jan; after that the plan only freshens you up.",
+          "blocks": [
+            {
+              "name": "Warm-up (12 min)",
+              "items": [
+                "10 min easy, 3 strides"
+              ]
+            },
+            {
+              "name": "Main set (20 min)",
+              "items": [
+                "6 x 800 m at {int}, 90 s jog between"
+              ]
+            },
+            {
+              "name": "Cool-down (10 min)",
+              "items": [
+                "Easy jog and stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3-c",
+          "title": "Light strength + technique",
+          "type": "moderate",
+          "prio": 4,
+          "mins": 50,
+          "why": "Moves you through every station at race effort without tiring you.",
+          "blocks": [
+            {
+              "name": "Strength (15 min)",
+              "items": [
+                "Trap-bar deadlift 2 x 5, moderate",
+                "Pull-ups 2 x 6"
+              ]
+            },
+            {
+              "name": "Technique (25 min)",
+              "items": [
+                "SkiErg 3 x 250 m at race effort",
+                "Row 3 x 250 m at race effort",
+                "Wall balls 3 x 10",
+                "Farmer carry 2 x 50 m",
+                "Full rest between everything"
+              ]
+            },
+            {
+              "name": "Mobility (8 min)",
+              "items": [
+                "Hips and calves"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3-e",
+          "title": "Race rehearsal (moderate)",
+          "type": "moderate",
+          "prio": 3,
+          "mins": 50,
+          "why": "Rehearse transitions, kit and breakfast. Not a test: finish feeling you had more.",
+          "blocks": [
+            {
+              "name": "Warm-up (10 min)",
+              "items": [
+                "Eat the breakfast you plan to eat on race day, 2-3 hours before",
+                "Wear your race shoes and kit"
+              ]
+            },
+            {
+              "name": "Rehearsal (30 min)",
+              "items": [
+                "4 x 1 km at {race}, each followed by a short station:",
+                "SkiErg 250 m",
+                "Wall balls 15",
+                "Walking lunges 25 m",
+                "Burpee broad jumps 10 m",
+                "Full recovery between rounds. Practise walking into each station calm and leaving it at pace"
+              ]
+            },
+            {
+              "name": "Cool-down (5 min)",
+              "items": [
+                "Walk and stretch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "label": "Race week",
+      "theme": "Taper",
+      "start": "2027-01-11",
+      "end": "2027-01-16",
+      "pinned": true,
+      "sessions": [
+        {
+          "id": "w4-a",
+          "date": "2027-01-11",
+          "title": "Easy run with race-pace pickups",
+          "type": "easy",
+          "prio": 1,
+          "mins": 40,
+          "why": "Keeps your legs used to race pace while fatigue drops.",
+          "blocks": [
+            {
+              "name": "Session",
+              "items": [
+                "20 min at {easy}",
+                "4 x 1 min at {race}, 1 min easy between",
+                "5 min easy, stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w4-b",
+          "date": "2027-01-12",
+          "title": "Station primer",
+          "type": "easy",
+          "prio": 2,
+          "mins": 40,
+          "why": "Touch every movement once more. Short, smooth, no fatigue.",
+          "blocks": [
+            {
+              "name": "Session",
+              "items": [
+                "10 min easy jog",
+                "SkiErg 2 x 250 m, row 2 x 250 m at race effort",
+                "Wall balls 2 x 10, lunges 2 x 10 steps, burpee broad jumps 2 x 5",
+                "Full rest between everything",
+                "10 min mobility"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w4-c",
+          "date": "2027-01-14",
+          "title": "Easy run + strides",
+          "type": "easy",
+          "prio": 3,
+          "mins": 35,
+          "why": "Short and sharp. You should finish feeling springy.",
+          "blocks": [
+            {
+              "name": "Session",
+              "items": [
+                "25 min at {easy}",
+                "6 x 20 s strides, walk back between",
+                "Stretch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w4-d",
+          "date": "2027-01-16",
+          "title": "Shakeout + race prep",
+          "type": "easy",
+          "prio": 4,
+          "mins": 25,
+          "why": "Day before the race. Move a little, then rest.",
+          "blocks": [
+            {
+              "name": "Session",
+              "items": [
+                "15 min very easy jog, 3 short strides",
+                "5 min mobility"
+              ]
+            },
+            {
+              "name": "Race prep",
+              "items": [
+                "Agree a swap plan with your partner: e.g. ski 250/250, wall balls 10-10, burpees 10 m each",
+                "Agree run pace: the slower runner sets it",
+                "Pack shoes, kit, water, gels or a banana, ID and race confirmation",
+                "Carb-rich dinner, early night"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "raceDay": [
+    "Breakfast 2.5-3 hours before your wave, the one you rehearsed",
+    "Run 1 at {race} or a few seconds slower. The most common mistake is going out too fast",
+    "Swap often on stations: short bursts by each of you beat long efforts by one",
+    "Walk into the station, breathe, then go. Leave each station at pace within 100 m",
+    "Sip water at the water stations from run 3 onward",
+    "Burpees and lunges: steady rhythm, never stop moving"
+  ]
+}

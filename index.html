@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYROX training tracker</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta name="x"  content="A personal training tracker for a HYROX doubles race. It shows today's workout with tick boxes for each exercise, a race countdown, the week's sessions and a full plan up to race day. Paces adjust from entered 5 km times for both partners. Like a training log or workout planner app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#111111;--mut:#5d5d5d;--line:#e4e4e4;--zone:#f4f4f2;--acc:#ff4b1f;--ok:#1f7a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#f2f2f2;--mut:#a8a8a8;--line:#2c2c2c;--zone:#1c1c1c;--ok:#5fd38a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--zone);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--acc);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-block:18px}
+header h1{font-size:clamp(32px,6vw,52px)}
+.cd{display:flex;gap:20px;align-items:baseline}
+.cd b{font-family:"Barlow Condensed";font-size:clamp(40px,8vw,64px);line-height:1}
+.cd span{font-size:14px;opacity:.9}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding-block:24px}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.today{border:2px solid var(--ink);border-radius:16px;padding:20px}
+.kicker{font-size:14px;color:var(--mut);font-weight:600}
+.today h2{font-size:clamp(32px,5vw,46px);margin:4px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--zone);border:1px solid var(--line)}
+.tag.hard{background:var(--acc);color:#fff;border-color:var(--acc)}
+.why{color:var(--mut);margin:0 0 12px}
+.blk{margin-top:16px}
+.blk h3{font-size:22px;margin-bottom:6px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.item input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+.item label{flex:1}
+.item.on label{color:var(--mut);text-decoration:line-through}
+.pace{font-weight:600;color:var(--acc)}
+.done-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.primary.is{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;margin-top:12px}
+aside section{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:28px}
+aside h2{font-size:28px;margin-bottom:10px}
+.wk{display:grid;gap:8px}
+.ses{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--bg)}
+.ses.cur{border:2px solid var(--acc)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.dot.y{background:var(--ok);border-color:var(--ok)}
+.ses small{display:block;color:var(--mut);font-size:13px}
+.paces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.paces div{background:var(--zone);border-radius:10px;padding:8px 10px}
+.paces b{display:block;font-size:18px}
+.paces span{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{border:1px solid var(--line);border-radius:10px;padding:10px;width:120px;background:var(--bg);font-size:16px;min-height:44px}
+.bar{height:10px;background:var(--zone);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.plan{background:var(--zone);border-top:1px solid var(--line)}
+.plan .wrap{padding-block:24px}
+.plan h2{font-size:34px;margin-bottom:12px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+details ul{margin:0 0 12px;padding-left:18px}
+details li{margin:4px 0}
+.st{color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.err{color:var(--acc);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+header .seg button{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+header .seg button[aria-pressed=true]{background:#fff;color:var(--acc);border-color:#fff}
+.mode{background:var(--zone);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+.mode p{margin:8px 0 0;font-size:15px}
+.mode ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><div style="font-size:14px;font-weight:600;opacity:.9">HYROX Doubles · 17 Jan 2027</div><h1>Training tracker</h1></div>
+  <div class="cd"><b id="cdDays">–</b><span id="cdLbl">days to race</span></div>
+  <div style="width:100%"><div class="seg" id="who" role="group" aria-label="Who is training"><button data-w="a" aria-pressed="true">Arth</button><button data-w="r" aria-pressed="false">Rishabh</button></div></div>
+</div></header>
+<main><div class="wrap">
+  <article class="today" id="today"><p class="kicker">Loading your plan…</p></article>
+  <aside>
+    <section>
+      <h2 id="wkTitle">This week</h2>
+      <div class="bar"><i id="wkBar" style="width:0"></i></div>
+      <p class="note" id="wkNote"></p>
+      <div class="wk" id="wkList"></div>
+    </section>
+    <section>
+      <h2 id="pacesH">Your paces</h2>
+      <div class="row"><label for="fivek">Arth’s 5 km</label><input type="text" id="fivek" placeholder="mm:ss" inputmode="numeric"><button id="saveK">Save</button></div>
+      <div class="row" style="margin-top:8px"><label for="partner">Rishabh’s 5 km</label><input type="text" id="partner" placeholder="mm:ss" inputmode="numeric"></div>
+      <p class="note" id="kMsg">Easy, tempo and interval paces come from the person training. Race pace comes from the slower of you two, because you run every km together.</p>
+      <div class="paces" id="paces"></div>
+    </section>
+    <section>
+      <h2>Overall</h2>
+      <p id="overall" class="st"></p>
+      <p class="note" id="sync">Ticks are saved on this phone only. Tap below to send your week to Claude or your partner.</p><button id="copyLog">Copy this week’s log</button><p class="note" id="copyMsg"></p>
+    </section>
+  </aside>
+</div></main>
+<section class="plan"><div class="wrap">
+  <h2>Full plan to race day</h2>
+  <p class="st">Each week is a list, not a fixed timetable. Train on any 4–5 days, Monday to Saturday. The tracker gives you the next undone session. If the week runs short, it drops the least important ones (the easy run first). It never puts two hard days back to back if it can avoid it.</p>
+  <div id="plan"></div>
+</div></section>
+<script>{
+  let paces2 = function() {
+    const mine = who === "a" ? settings.fivek : settings.partner, theirs = who === "a" ? settings.partner : settings.fivek;
+    const t = secs(mine);
+    if (!t) return null;
+    const P = t / 5;
+    const r = (a, b, q = P) => mmss(q + a) + "\u2013" + mmss(q + b) + "/km";
+    const pt = secs(theirs);
+    const R = Math.max(P, pt ? pt / 5 : 0);
+    return { easy: r(75, 105), tempo: r(15, 20), int: r(0, 5), race: r(20, 35, R) };
+  }, fill2 = function(txt) {
+    const p = paces2();
+    return esc(txt).replace(/\{(easy|tempo|int|race)\}/g, (m, k) => '<span class="pace">' + (p ? p[k] : DESC[k]) + "</span>");
+  }, weekOf2 = function(d) {
+    const s = ds(d);
+    return plan.weeks.find((w) => s >= w.start && s <= ds(addD(pd(w.end), 1)));
+  }, doneOn2 = function(s) {
+    return Object.entries(log).filter(([k, v]) => v.done && v.doneDate === s).map(([k]) => k);
+  }, sesById2 = function(id) {
+    for (const w of plan.weeks) for (const s of w.sessions) if (s.id === id) return { s, w };
+    return null;
+  }, pick2 = function(d) {
+    const s = ds(d), w = weekOf2(d);
+    if (!w) return null;
+    const o = ovr[who + "-" + s];
+    if (o) {
+      if (o.rest) return { w, rest: true, note: o.note };
+      const x = sesById2(o.id);
+      if (x) return Object.assign({}, x, { note: o.note });
+    }
+    if (w.pinned) {
+      const x = w.sessions.find((z) => z.date === s);
+      return x ? { s: x, w } : { w, rest: true };
+    }
+    if (d.getDay() === 0) return { w, rest: true };
+    const today = doneOn2(s).map(sesById2).find((x) => x && x.w.id === w.id);
+    if (today) return today;
+    const rem = w.sessions.filter((z) => !(log[z.id] && log[z.id].done));
+    if (!rem.length) return { w, all: true };
+    let left = 0;
+    for (let x = new Date(d); ds(x) <= w.end; x = addD(x, 1)) if (x.getDay() !== 0) left++;
+    const keep = new Set([...rem].sort((a, b) => a.prio - b.prio).slice(0, Math.max(1, left)).map((z) => z.id));
+    const cand = rem.filter((z) => keep.has(z.id));
+    const yHard = doneOn2(ds(addD(d, -1))).some((id) => {
+      const x = sesById2(id);
+      return x && x.s.type === "hard";
+    });
+    if (yHard && cand[0].type === "hard") {
+      const alt = cand.find((z) => z.type !== "hard");
+      if (alt) return { s: alt, w };
+    }
+    return { s: cand[0], w };
+  }, renderToday2 = function() {
+    const now = /* @__PURE__ */ new Date();
+    const el = $("today");
+    let p = view ? sesById2(view) : pick2(now);
+    let pre = "Today \xB7 " + fmtD(ds(now));
+    if (!p) {
+      const first = plan.weeks[0];
+      if (ds(now) < first.start) {
+        p = { s: first.sessions[0], w: first };
+        pre = "Up next \xB7 " + fmtD(first.start);
+      } else {
+        el.innerHTML = '<p class="kicker">Race done</p><h2>Plan complete</h2><p class="why">Rest up. Ask Claude for a recovery block.</p>';
+        return;
+      }
+    }
+    if (view) pre = "Viewing \xB7 " + p.w.label;
+    if (ds(now) === "2027-01-17" && !view) {
+      el.innerHTML = '<p class="kicker">Race day</p><h2>Go get it</h2><div class="blk">' + plan.raceDay.map((t) => '<div class="item"><label>' + fill2(t) + "</label></div>").join("") + "</div>";
+      return;
+    }
+    if (p.rest || p.all) {
+      const nxt = p.note ? p.note : p.all ? "All of this week's sessions are done. Rest, or do an easy 30 min jog." : p.w.pinned ? "Rest day. Race week: rest is part of the plan." : "Sunday: rest day.";
+      el.innerHTML = '<p class="kicker">' + esc(pre) + "</p><h2>" + (p.all ? "Week complete" : "Rest day") + '</h2><p class="why">' + esc(nxt) + '</p><p class="why">Tap any session on the right to look at it.</p>';
+      return;
+    }
+    const s = p.s, L = log[s.id] || { checks: {} };
+    let n = 0;
+    const blocks = s.blocks.map((b) => '<div class="blk"><h3>' + esc(b.name) + "</h3>" + b.items.map((t) => {
+      const k = n++;
+      const on = L.checks && L.checks[k];
+      return '<div class="item' + (on ? " on" : "") + '"><input type="checkbox" id="c' + k + '" data-k="' + k + '"' + (on ? " checked" : "") + '><label for="c' + k + '">' + fill2(t) + "</label></div>";
+    }).join("") + "</div>").join("");
+    el.innerHTML = '<p class="kicker">' + esc(pre) + "</p><h2>" + esc(s.title) + '</h2><div class="meta"><span class="tag ' + s.type + '">' + s.type + '</span><span class="tag">about ' + s.mins + ' min</span><span class="tag">' + esc(p.w.label) + " \xB7 " + esc(p.w.theme) + '</span></div><p class="why">' + esc(s.why) + "</p>" + (p.note && !view ? '<p class="why"><b>Coach\u2019s change for today:</b> ' + esc(p.note) + "</p>" : "") + modeBox2() + blocks + '<textarea id="notes" placeholder="Notes: splits, total time, how it felt (1\u201310), weights used"></textarea><div class="done-row"><button class="primary' + (L.done ? " is" : "") + '" id="doneBtn">' + (L.done ? "Done \xB7 " + esc(fmtD(L.doneDate)) : "Mark session done") + "</button>" + (view ? '<button id="back">Back to today</button>' : "") + "</div>";
+    $("notes").value = L.notes || "";
+    el.querySelectorAll("#mode button").forEach((b) => b.addEventListener("click", () => {
+      mode[ds(/* @__PURE__ */ new Date()) + who] = b.dataset.m;
+      cache();
+      renderToday2();
+    }));
+    el.querySelectorAll("input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
+      const e = ensure(s.id);
+      e.checks[c.dataset.k] = c.checked;
+      c.closest(".item").classList.toggle("on", c.checked);
+      save(s.id);
+    }));
+    $("notes").addEventListener("change", (e) => {
+      ensure(s.id).notes = e.target.value;
+      save(s.id);
+    });
+    $("doneBtn").addEventListener("click", () => {
+      const e = ensure(s.id);
+      e.done = !e.done;
+      e.doneDate = e.done ? ds(/* @__PURE__ */ new Date()) : null;
+      save(s.id);
+      render2();
+    });
+    if (view) $("back").addEventListener("click", () => {
+      view = null;
+      render2();
+    });
+  }, modeBox2 = function() {
+    const m = mode[ds(/* @__PURE__ */ new Date()) + who] || "p", p = paces2(), rp = p ? p.race : "race pace", o = NAME[other()];
+    const btn = (k, t) => '<button data-m="' + k + '" aria-pressed="' + (m === k) + '">' + t + "</button>";
+    const txt = {
+      p: "<p><b>With " + o + ".</b> Run every km side by side at " + esc(rp) + ". On the stations, split the work the way you will on race day:</p><ul><li>SkiErg and row: swap every 250 m</li><li>Wall balls: 10 reps each, then swap</li><li>Burpee broad jumps and lunges: 10 m each</li><li>Farmer carry: 100 m each</li></ul><p>Arth takes the bigger share of SkiErg and row; Rishabh takes more of the lunges and burpees. Whoever is resting stays next to the station.</p>",
+      s: "<p><b>Solo.</b> Do every station in full yourself. Where the plan says it is your partner\u2019s turn, rest as long as you just worked. Run the race-pace km at " + esc(rp) + ", so you practise the pace you will race at together.</p>",
+      x: "<p><b>With someone else.</b> Run together at the slower runner\u2019s pace. Split the stations as you would with " + o + ": swap every 250 m on SkiErg and row, 10 wall balls each, 10 m each on burpees and lunges. If they are newer to this, give them shorter turns and do the extra yourself. Write their name in the notes.</p>"
+    };
+    return '<div class="mode"><div class="seg" id="mode" role="group" aria-label="Training today">' + btn("p", "With " + o) + btn("s", "Solo") + btn("x", "With someone else") + "</div>" + txt[m] + "</div>";
+  }, renderSide2 = function() {
+    const now = /* @__PURE__ */ new Date();
+    const w = weekOf2(now) || (ds(now) < plan.weeks[0].start ? plan.weeks[0] : plan.weeks[plan.weeks.length - 1]);
+    const cur = pick2(now);
+    $("wkTitle").textContent = w.label + " \xB7 " + w.theme;
+    const d = w.sessions.filter((s) => log[s.id] && log[s.id].done).length;
+    $("wkBar").style.width = 100 * d / w.sessions.length + "%";
+    $("wkNote").textContent = d + " of " + w.sessions.length + " sessions done \xB7 " + fmtD(w.start) + " to " + fmtD(w.end);
+    $("wkList").innerHTML = w.sessions.map((s) => {
+      const L = log[s.id];
+      const c = cur && cur.s && cur.s.id === s.id || view === s.id;
+      return '<button class="ses' + (c ? " cur" : "") + '" data-id="' + s.id + '"><span class="dot' + (L && L.done ? " y" : "") + '"></span><span>' + esc(s.title) + "<small>" + (s.date ? fmtD(s.date) + " \xB7 " : "") + s.type + " \xB7 " + s.mins + " min" + (L && L.done ? " \xB7 done " + esc(fmtD(L.doneDate)) : "") + "</small></span></button>";
+    }).join("");
+    $("wkList").querySelectorAll(".ses").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.id;
+      render2();
+      $("today").scrollIntoView({ behavior: "smooth" });
+    }));
+    const p = paces2();
+    $("paces").innerHTML = Object.keys(NAMES).map((k) => "<div><b>" + (p ? esc(p[k]) : "\u2013") + "</b><span>" + NAMES[k] + "</span></div>").join("");
+    if (document.activeElement !== $("fivek")) $("fivek").value = settings.fivek || "";
+    if (document.activeElement !== $("partner")) $("partner").value = settings.partner || "";
+    const all = plan.weeks.flatMap((w2) => w2.sessions);
+    const n = all.filter((s) => log[s.id] && log[s.id].done).length;
+    $("overall").textContent = n + " of " + all.length + " planned sessions done.";
+    const rd = Math.round((pd(plan.race.date) - pd(ds(now))) / 864e5);
+    $("cdDays").textContent = Math.max(0, rd);
+    $("cdLbl").textContent = rd === 1 ? "day to race" : "days to race";
+  }, renderPlan2 = function() {
+    $("plan").innerHTML = plan.weeks.map((w) => "<details" + (weekOf2(/* @__PURE__ */ new Date()) === w ? " open" : "") + "><summary>" + esc(w.label) + " \xB7 " + esc(w.theme) + ' <span class="st">' + fmtD(w.start) + " \u2013 " + fmtD(w.end) + "</span></summary><ul>" + w.sessions.map((s) => {
+      const L = log[s.id];
+      return "<li>" + (L && L.done ? "\u2713 " : "") + '<a href="#" data-id="' + s.id + '">' + esc(s.title) + '</a> <span class="st">' + (s.date ? fmtD(s.date) + " \xB7 " : "priority " + s.prio + " \xB7 ") + s.type + "</span></li>";
+    }).join("") + "</ul></details>").join("") + '<p class="note">' + esc(plan.race.weights) + "</p>";
+    $("plan").querySelectorAll("a[data-id]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      view = a.dataset.id;
+      render2();
+      $("today").scrollIntoView({ behavior: "smooth" });
+    }));
+  }, render2 = function() {
+    renderToday2();
+    renderSide2();
+    renderPlan2();
+  }, setWho2 = function(w) {
+    who = w;
+    log = logs[w];
+    view = null;
+    cache();
+    document.querySelectorAll("#who button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === w)));
+    $("pacesH").textContent = NAME[w] + "\u2019s paces";
+    if (plan) render2();
+  }, connect2 = function() {
+  };
+  var paces = paces2, fill = fill2, weekOf = weekOf2, doneOn = doneOn2, sesById = sesById2, pick = pick2, renderToday = renderToday2, modeBox = modeBox2, renderSide = renderSide2, renderPlan = renderPlan2, render = render2, setWho = setWho2, connect = connect2;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const ds = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const pd = (s) => {
+    const [a, b, c] = s.split("-").map(Number);
+    return new Date(a, b - 1, c);
+  };
+  const addD = (d, n) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+  };
+  const fmtD = (s) => pd(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  let plan = null, logs = { a: {}, r: {} }, log = logs.a, who = "a", vers = {}, settings = { fivek: "" }, setVer = null, db = null, view = null, mode = {}, ovr = { "a-2026-12-31": { "id": "w2-d", "note": "Knee return after Wednesday's hard session: do the easy run for 30 min only, then the upper body. If the knee is swollen or stiff this morning, do the knee-safe session from your email instead." }, "r-2026-12-31": { "id": "w2-c", "note": "Strength and stations today; Friday is rest and Saturday is the full simulation with Arth." }, "a-2027-01-01": { "rest": true, "note": "New Year rest day. Tomorrow is the full doubles simulation with Rishabh." }, "r-2027-01-01": { "rest": true, "note": "New Year rest day. Tomorrow is the full doubles simulation with Arth." }, "a-2027-01-02": { "id": "w2-e", "note": "Full simulation together. Lunges: stop your back knee just short of the floor until the cut has closed." }, "r-2027-01-02": { "id": "w2-e", "note": "Full simulation together. Take more of the lunges and burpee broad jumps; Arth takes more SkiErg and row." } };
+  const LS = "hyrox-tracker-v1";
+  try {
+    const c = JSON.parse(localStorage.getItem(LS) || "null");
+    if (c) {
+      logs.a = c.logs ? c.logs.a || {} : c.log || {};
+      logs.r = c.logs ? c.logs.r || {} : {};
+      settings = c.settings || settings;
+      who = c.who === "r" ? "r" : "a";
+      mode = c.mode || {};
+    }
+  } catch (e) {
+  }
+  log = logs[who];
+  const cache = () => {
+    try {
+      localStorage.setItem(LS, JSON.stringify({ logs, settings, who, mode }));
+    } catch (e) {
+    }
+  };
+  const NAME = { a: "Arth", r: "Rishabh" }, COL = { a: "log", r: "logR" };
+  const other = () => who === "a" ? "r" : "a";
+  const secs = (t) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec((t || "").trim());
+    return m ? +m[1] * 60 + +m[2] : null;
+  };
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+  const DESC = { easy: "easy, conversational (5/10)", tempo: "comfortably hard (7/10)", int: "hard but even (8/10)", race: "race pace, controlled (7/10)" };
+  const NAMES = { easy: "Easy", tempo: "Tempo", int: "Intervals", race: "Race pace" };
+  const ensure = (id) => log[id] = log[id] || { checks: {}, notes: "", done: false, doneDate: null };
+  const writing = {};
+  async function save(id) {
+    cache();
+    return;
+    if (writing[who + id]) {
+      writing[who + id] = "again";
+      return;
+    }
+    writing[who + id] = true;
+    const w0 = who, L = log[id];
+    try {
+      await db.doc(COL[w0] + "/" + id).set({ done: !!L.done, doneDate: L.doneDate || null, checks: L.checks || {}, notes: L.notes || "", updated: (/* @__PURE__ */ new Date()).toISOString() });
+      $("sync").textContent = "Saved.";
+    } catch (e) {
+      $("sync").textContent = "Could not save to the cloud; kept on this device.";
+    }
+    const again = writing[w0 + id] === "again";
+    writing[w0 + id] = false;
+    if (again && w0 === who) save(id);
+  }
+  $("saveK").addEventListener("click", async () => {
+    const v = $("fivek").value.trim(), pv = $("partner").value.trim();
+    if (v && !secs(v) || pv && !secs(pv)) {
+      $("kMsg").textContent = "Use minutes:seconds, e.g. 24:30";
+      return;
+    }
+    settings.fivek = v;
+    settings.partner = pv;
+    cache();
+    render2();
+    $("kMsg").textContent = v ? "Saved. Paces updated across the plan." : "Cleared.";
+    if (db) {
+      try {
+        await db.doc("settings/profile").set({ fivek: v, partner: pv, tested: settings.tested || "", updated: (/* @__PURE__ */ new Date()).toISOString() });
+      } catch (e) {
+        $("kMsg").textContent = "Saved on this device only.";
+      }
+    }
+  });
+  document.querySelectorAll("#who button").forEach((b) => b.addEventListener("click", () => setWho2(b.dataset.w)));
+  setWho2(who);
+  fetch("plan.json").then((r) => r.json()).then((j) => {
+    plan = j;
+    render2();
+    connect2();
+  }).catch(() => {
+    $("today").innerHTML = '<p class="err">Could not load the plan. Reload the page.</p>';
+  });
+  $("copyLog").addEventListener("click", function() {
+    var now = /* @__PURE__ */ new Date();
+    var w = weekOf2(now) || plan.weeks[plan.weeks.length - 1];
+    var lines = ["HYROX log \xB7 " + NAME[who] + " \xB7 " + w.label];
+    w.sessions.forEach(function(x) {
+      var L = log[x.id];
+      lines.push((L && L.done ? "[x] " : "[ ] ") + x.title + (L && L.done ? " (" + fmtD(L.doneDate) + ")" : "") + (L && L.notes ? " \xB7 " + L.notes : ""));
+    });
+    var t = lines.join("\n");
+    var done = function() {
+      $("copyMsg").textContent = "Copied. Paste it to Claude or into WhatsApp.";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function() {
+        prompt("Copy this:", t);
+      });
+    } else {
+      prompt("Copy this:", t);
+    }
+  });
+}
+</script>
+</body>
+</html>
